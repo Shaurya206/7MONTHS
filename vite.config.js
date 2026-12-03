@@ -3,8 +3,13 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 
+const repository = process.env.GITHUB_REPOSITORY?.split('/').at(-1)
+const owner = process.env.GITHUB_REPOSITORY_OWNER
+const isAccountSite = repository && owner && repository.toLowerCase() === `${owner.toLowerCase()}.github.io`
+const pagesBase = isAccountSite ? '/' : `/${repository || '7MONTHS'}/`
+
 export default defineConfig({
-  base: '/7-months-with-isha/',
+  base: pagesBase,
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
